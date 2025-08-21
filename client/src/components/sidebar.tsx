@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Warehouse, BarChart3, Files, Layers, QrCode, Menu, X } from "lucide-react";
+import { BarChart3, Files, Layers, QrCode, Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
+import Logo from "./logo";
 
 const navigationItems = [
   {
@@ -60,18 +61,15 @@ export default function Sidebar() {
 
       {/* Sidebar */}
       <div className={cn(
-        "fixed inset-y-0 left-0 z-40 w-64 bg-surface shadow-lg transform transition-transform duration-300",
+        "fixed inset-y-0 left-0 z-40 w-64 sidebar-modern shadow-xl transform transition-transform duration-300",
         isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
       )}>
-        <div className="flex items-center justify-center h-16 px-4 border-b border-gray-200">
-          <div className="flex items-center">
-            <Warehouse className="text-primary text-xl mr-3" />
-            <span className="text-xl font-bold text-gray-900">WarehouseTrack</span>
-          </div>
+        <div className="flex items-center justify-center h-16 px-4 border-b border-gray-100/60">
+          <Logo showText={true} />
         </div>
         
         <nav className="mt-8 px-4">
-          <ul className="space-y-2">
+          <ul className="space-y-1">
             {navigationItems.map((item) => {
               const Icon = item.icon;
               const isActive = location === item.href;
@@ -81,13 +79,16 @@ export default function Sidebar() {
                   <Link href={item.href}>
                     <a 
                       className={cn(
-                        "flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors",
-                        isActive && "bg-blue-50 text-primary"
+                        "flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-white/50 hover:text-gray-900 transition-all duration-200 group",
+                        isActive && "bg-gradient-to-r from-blue-50 to-blue-100/50 text-blue-700 shadow-sm border border-blue-100/60"
                       )}
                       onClick={() => setIsMobileOpen(false)}
                     >
-                      <Icon className="mr-3 h-5 w-5" />
-                      {item.name}
+                      <Icon className={cn(
+                        "mr-3 h-5 w-5 transition-transform duration-200 group-hover:scale-110",
+                        isActive && "text-blue-600"
+                      )} />
+                      <span className="font-medium">{item.name}</span>
                     </a>
                   </Link>
                 </li>

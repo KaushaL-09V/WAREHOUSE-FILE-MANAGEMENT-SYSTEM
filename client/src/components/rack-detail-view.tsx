@@ -44,33 +44,29 @@ export default function RackDetailView({ rackId, onBack }: RackDetailViewProps) 
 
   return (
     <div className="p-6">
-      <Card className="shadow-sm border border-gray-100 mb-6">
+      <Card className="gradient-card mb-6">
         <CardContent className="p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" onClick={onBack} className="text-gray-500 hover:text-gray-700">
-                <ArrowLeft className="text-xl" />
+              <Button variant="ghost" onClick={onBack} className="text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-all">
+                <ArrowLeft className="h-5 w-5" />
               </Button>
               <div>
-                <h3 className="text-xl font-bold text-gray-900">{rack?.name}</h3>
-                <p className="text-secondary">{shelves?.length || 0} Shelves • {rack?.fileCount || 0} Files</p>
+                <h3 className="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">{(rack as any)?.name}</h3>
+                <p className="text-gray-600 mt-1">{(shelves as any[])?.length || 0} Shelves • {(rack as any)?.fileCount || 0} Files</p>
               </div>
             </div>
             <div className="flex space-x-3">
-              <Button className="bg-primary text-white hover:bg-blue-600">
+              <Button className="modern-button text-white">
                 <Plus className="mr-2 h-4 w-4" />
                 Add File
-              </Button>
-              <Button variant="outline" className="bg-gray-100 text-gray-700 hover:bg-gray-200">
-                <QrCode className="mr-2 h-4 w-4" />
-                Print Labels
               </Button>
             </div>
           </div>
 
           {/* Shelves Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {shelves?.map((shelf: any) => (
+            {(shelves as any[])?.map((shelf: any) => (
               <div 
                 key={shelf.id} 
                 className="bg-gray-50 rounded-lg p-4 cursor-pointer hover:bg-gray-100 transition-colors"

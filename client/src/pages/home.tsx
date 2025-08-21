@@ -66,65 +66,65 @@ export default function Home() {
   };
 
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">Dashboard</h2>
-        <p className="text-secondary mt-1">Overview of your warehouse file management system</p>
+    <div className="p-6 animate-fade-in">
+      <div className="mb-8">
+        <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">Dashboard</h2>
+        <p className="text-gray-600 mt-2 text-lg">Overview of your warehouse file management system</p>
       </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <Card className="shadow-sm border border-gray-100">
+        <Card className="stats-card animate-slide-up">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-secondary">Total Files</p>
-                <p className="text-3xl font-bold text-gray-900">{stats?.totalFiles || 0}</p>
+                <p className="text-sm font-medium text-gray-500">Total Files</p>
+                <p className="text-3xl font-bold text-gray-900 mt-2">{(stats as any)?.totalFiles || 0}</p>
               </div>
-              <div className="bg-blue-100 p-3 rounded-full">
-                <File className="text-primary text-xl" />
+              <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-3 rounded-xl shadow-lg">
+                <File className="text-white h-6 w-6" />
               </div>
             </div>
           </CardContent>
         </Card>
         
-        <Card className="shadow-sm border border-gray-100">
+        <Card className="stats-card animate-slide-up" style={{ animationDelay: '100ms' }}>
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-secondary">Active Racks</p>
-                <p className="text-3xl font-bold text-gray-900">{stats?.activeRacks || 0}</p>
+                <p className="text-sm font-medium text-gray-500">Active Racks</p>
+                <p className="text-3xl font-bold text-gray-900 mt-2">{(stats as any)?.activeRacks || 0}</p>
               </div>
-              <div className="bg-green-100 p-3 rounded-full">
-                <Layers className="text-success text-xl" />
+              <div className="bg-gradient-to-br from-green-500 to-green-600 p-3 rounded-xl shadow-lg">
+                <Layers className="text-white h-6 w-6" />
               </div>
             </div>
           </CardContent>
         </Card>
         
-        <Card className="shadow-sm border border-gray-100">
+        <Card className="stats-card animate-slide-up" style={{ animationDelay: '200ms' }}>
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-secondary">Storage Utilization</p>
-                <p className="text-3xl font-bold text-gray-900">{stats?.utilization || 0}%</p>
+                <p className="text-sm font-medium text-gray-500">Storage Utilization</p>
+                <p className="text-3xl font-bold text-gray-900 mt-2">{(stats as any)?.utilization || 0}%</p>
               </div>
-              <div className="bg-orange-100 p-3 rounded-full">
-                <PieChart className="text-warning text-xl" />
+              <div className="bg-gradient-to-br from-orange-500 to-orange-600 p-3 rounded-xl shadow-lg">
+                <PieChart className="text-white h-6 w-6" />
               </div>
             </div>
           </CardContent>
         </Card>
         
-        <Card className="shadow-sm border border-gray-100">
+        <Card className="stats-card animate-slide-up" style={{ animationDelay: '300ms' }}>
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-secondary">Recent Scans</p>
-                <p className="text-3xl font-bold text-gray-900">{stats?.recentScans || 0}</p>
+                <p className="text-sm font-medium text-gray-500">Recent Scans</p>
+                <p className="text-3xl font-bold text-gray-900 mt-2">{(stats as any)?.recentScans || 0}</p>
               </div>
-              <div className="bg-purple-100 p-3 rounded-full">
-                <QrCode className="text-purple-600 text-xl" />
+              <div className="bg-gradient-to-br from-purple-500 to-purple-600 p-3 rounded-xl shadow-lg">
+                <QrCode className="text-white h-6 w-6" />
               </div>
             </div>
           </CardContent>
@@ -133,9 +133,9 @@ export default function Home() {
 
       {/* Recent Activity and Storage Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <Card className="shadow-sm border border-gray-100">
-          <div className="p-6 border-b border-gray-100">
-            <h3 className="text-lg font-semibold text-gray-900">Recent Activity</h3>
+        <Card className="gradient-card">
+          <div className="p-6 border-b border-gray-100/50">
+            <h3 className="text-lg font-semibold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">Recent Activity</h3>
           </div>
           <CardContent className="p-6">
             {activityLoading ? (
@@ -144,9 +144,9 @@ export default function Home() {
                   <Skeleton key={i} className="h-12 w-full" />
                 ))}
               </div>
-            ) : recentActivity && recentActivity.length > 0 ? (
+            ) : recentActivity && (recentActivity as any[]).length > 0 ? (
               <div className="space-y-3">
-                {recentActivity.map((activity: any) => (
+                {(recentActivity as any[]).map((activity: any) => (
                   <div key={activity.id} className="flex items-center space-x-4 py-3 border-b border-gray-100 last:border-b-0">
                     <div className={`p-2 rounded-full ${getActivityColor(activity.action)}`}>
                       {getActivityIcon(activity.action)}
@@ -172,9 +172,9 @@ export default function Home() {
         </Card>
 
         {/* Storage Hierarchy Quick View */}
-        <Card className="shadow-sm border border-gray-100">
-          <div className="p-6 border-b border-gray-100">
-            <h3 className="text-lg font-semibold text-gray-900">Storage Overview</h3>
+        <Card className="gradient-card">
+          <div className="p-6 border-b border-gray-100/50">
+            <h3 className="text-lg font-semibold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">Storage Overview</h3>
           </div>
           <CardContent className="p-6">
             <div className="space-y-4">
@@ -183,7 +183,7 @@ export default function Home() {
                   <Layers className="text-primary" />
                   <span className="font-medium text-gray-900">Racks</span>
                 </div>
-                <span className="text-2xl font-bold text-gray-900">{stats?.activeRacks || 0}</span>
+                <span className="text-2xl font-bold text-gray-900">{(stats as any)?.activeRacks || 0}</span>
               </div>
               
               <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
@@ -193,7 +193,7 @@ export default function Home() {
                   </div>
                   <span className="font-medium text-gray-900">Total Capacity</span>
                 </div>
-                <span className="text-2xl font-bold text-gray-900">{stats?.totalCapacity || 0}</span>
+                <span className="text-2xl font-bold text-gray-900">{(stats as any)?.totalCapacity || 0}</span>
               </div>
               
               <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
@@ -203,7 +203,7 @@ export default function Home() {
                   </div>
                   <span className="font-medium text-gray-900">Used Space</span>
                 </div>
-                <span className="text-2xl font-bold text-gray-900">{stats?.usedCapacity || 0}</span>
+                <span className="text-2xl font-bold text-gray-900">{(stats as any)?.usedCapacity || 0}</span>
               </div>
             </div>
           </CardContent>

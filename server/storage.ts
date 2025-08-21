@@ -109,7 +109,7 @@ export class DatabaseStorage implements IStorage {
     const [newRack] = await db.insert(racks).values(rack).returning();
     
     // Create default shelves for the rack
-    for (let i = 1; i <= rack.capacity; i++) {
+    for (let i = 1; i <= (rack.capacity || 5); i++) {
       const shelf = await this.createShelf({
         rackId: newRack.id,
         name: `SHELF-${i}`,
