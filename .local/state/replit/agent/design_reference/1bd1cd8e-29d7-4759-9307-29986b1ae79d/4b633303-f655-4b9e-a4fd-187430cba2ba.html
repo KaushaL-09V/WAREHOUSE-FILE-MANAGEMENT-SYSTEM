@@ -1,0 +1,1016 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarehouseTrack - File Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        error: '#EF4444',
+                        surface: '#FFFFFF',
+                        background: '#F8FAFC'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-inter bg-background min-h-screen">
+    <!-- @COMPONENT: AuthenticationWrapper -->
+    <div id="authWrapper" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+        <!-- @COMPONENT: LoginCard -->
+        <div class="bg-surface rounded-2xl shadow-xl p-8 w-full max-w-md">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-4">
+                    <i class="fas fa-warehouse text-white text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">WarehouseTrack</h1>
+                <p class="text-secondary">File Management System</p>
+            </div>
+            
+            <form data-event="submit:handleLogin" class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        data-bind="credentials.username"
+                        placeholder="Enter your username"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                        data-mock="true"
+                    >
+                </div>
+                
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        data-bind="credentials.password"
+                        placeholder="Enter your password"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                        data-mock="true"
+                    >
+                </div>
+                
+                <button 
+                    type="submit" 
+                    data-event="click:handleLogin"
+                    class="w-full bg-primary text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-600 focus:ring-4 focus:ring-blue-200 transition-all duration-200"
+                >
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Login
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <a href="#" class="text-sm text-primary hover:text-blue-600">Forgot Password?</a>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: LoginCard -->
+    </div>
+    <!-- @END_COMPONENT: AuthenticationWrapper -->
+
+    <!-- @COMPONENT: MainDashboard -->
+    <div id="mainDashboard" class="hidden min-h-screen bg-background">
+        <!-- @COMPONENT: Sidebar -->
+        <div class="fixed inset-y-0 left-0 z-50 w-64 bg-surface shadow-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-300" id="sidebar">
+            <div class="flex items-center justify-center h-16 px-4 border-b border-gray-200">
+                <div class="flex items-center">
+                    <i class="fas fa-warehouse text-primary text-xl mr-3"></i>
+                    <span class="text-xl font-bold text-gray-900">WarehouseTrack</span>
+                </div>
+            </div>
+            
+            <nav class="mt-8 px-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" data-tab="dashboard" class="nav-item active flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-tab="racks" class="nav-item flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-layer-group mr-3"></i>
+                            Racks
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-tab="files" class="nav-item flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-folder mr-3"></i>
+                            Files
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-tab="scanner" class="nav-item flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-qrcode mr-3"></i>
+                            Scanner
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-tab="reports" class="nav-item flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-chart-bar mr-3"></i>
+                            Reports
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <div class="lg:pl-64">
+            <!-- @COMPONENT: Header -->
+            <header class="bg-surface shadow-sm border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <button class="lg:hidden mr-4 text-gray-500 hover:text-gray-700" id="sidebarToggle">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                        <h2 class="text-2xl font-bold text-gray-900" data-bind="currentPage.title">Dashboard</h2>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                placeholder="Search files or scan barcode..."
+                                data-bind="searchQuery"
+                                class="pl-10 pr-4 py-2 w-80 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                data-mock="true"
+                            >
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm text-secondary" data-bind="user.name" data-mock="true">John Doe</span>
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" alt="User avatar" class="w-8 h-8 rounded-full" data-mock-image="true">
+                            <button class="text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- @COMPONENT: DashboardContent -->
+            <div id="dashboardContent" class="content-panel p-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-surface rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-secondary">Total Files</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.totalFiles" data-mock="true">1,247</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-file text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-surface rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-secondary">Active Racks</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.activeRacks" data-mock="true">24</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-layer-group text-success text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-surface rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-secondary">Storage Utilization</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.utilization" data-mock="true">78%</p>
+                            </div>
+                            <div class="bg-orange-100 p-3 rounded-full">
+                                <i class="fas fa-chart-pie text-warning text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-surface rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-secondary">Recent Scans</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.recentScans" data-mock="true">43</p>
+                            </div>
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <i class="fas fa-qrcode text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-surface rounded-xl shadow-sm border border-gray-100">
+                        <div class="p-6 border-b border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900">Recent Activity</h3>
+                        </div>
+                        <div class="p-6">
+                            <!-- @MAP: recentActivity.map(activity => ( -->
+                            <div class="flex items-center space-x-4 py-3 border-b border-gray-100 last:border-b-0" data-mock="true">
+                                <div class="bg-green-100 p-2 rounded-full">
+                                    <i class="fas fa-check text-success text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900" data-bind="activity.action">File checked in</p>
+                                    <p class="text-xs text-secondary" data-bind="activity.location">R2S3B1 - Invoice_2024_001.pdf</p>
+                                </div>
+                                <span class="text-xs text-secondary" data-bind="activity.timestamp">2m ago</span>
+                            </div>
+                            <div class="flex items-center space-x-4 py-3 border-b border-gray-100 last:border-b-0" data-mock="true">
+                                <div class="bg-blue-100 p-2 rounded-full">
+                                    <i class="fas fa-upload text-primary text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">File registered</p>
+                                    <p class="text-xs text-secondary">R1S2B4 - Contract_ABC_Corp.pdf</p>
+                                </div>
+                                <span class="text-xs text-secondary">5m ago</span>
+                            </div>
+                            <div class="flex items-center space-x-4 py-3 border-b border-gray-100 last:border-b-0" data-mock="true">
+                                <div class="bg-orange-100 p-2 rounded-full">
+                                    <i class="fas fa-download text-warning text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">File checked out</p>
+                                    <p class="text-xs text-secondary">R3S1B2 - Report_Q4_2024.pdf</p>
+                                </div>
+                                <span class="text-xs text-secondary">12m ago</span>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+
+                    <!-- Storage Hierarchy Quick View -->
+                    <div class="bg-surface rounded-xl shadow-sm border border-gray-100">
+                        <div class="p-6 border-b border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900">Storage Overview</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-layer-group text-primary"></i>
+                                        <span class="font-medium text-gray-900">Racks</span>
+                                    </div>
+                                    <span class="text-2xl font-bold text-gray-900" data-bind="storage.racks.count" data-mock="true">24</span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-list text-success"></i>
+                                        <span class="font-medium text-gray-900">Shelves</span>
+                                    </div>
+                                    <span class="text-2xl font-bold text-gray-900" data-bind="storage.shelves.count" data-mock="true">120</span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-box text-warning"></i>
+                                        <span class="font-medium text-gray-900">Boxes</span>
+                                    </div>
+                                    <span class="text-2xl font-bold text-gray-900" data-bind="storage.boxes.count" data-mock="true">720</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: DashboardContent -->
+
+            <!-- @COMPONENT: RacksContent -->
+            <div id="racksContent" class="content-panel hidden p-6">
+                <div class="mb-6 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Rack Management</h2>
+                        <p class="text-secondary mt-1">Organize and manage your storage racks</p>
+                    </div>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>
+                        Add Rack
+                    </button>
+                </div>
+
+                <!-- Breadcrumb Navigation -->
+                <!-- @STATE: currentPath:string = "racks" -->
+                <nav class="flex mb-6" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                        <li class="inline-flex items-center">
+                            <a href="#" class="text-gray-700 hover:text-primary">
+                                <i class="fas fa-home mr-2"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <div class="flex items-center">
+                                <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                                <span class="text-primary font-medium">Racks</span>
+                            </div>
+                        </li>
+                    </ol>
+                </nav>
+
+                <!-- Racks Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- @MAP: racks.map(rack => ( -->
+                    <div class="bg-surface rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer" data-event="click:selectRack" data-mock="true">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-gray-900" data-bind="rack.id">RACK-001</h3>
+                                <div class="bg-success text-white px-2 py-1 rounded-full text-xs font-medium">
+                                    Active
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Shelves:</span>
+                                    <span class="font-medium" data-bind="rack.shelves.count">5</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Capacity:</span>
+                                    <span class="font-medium" data-bind="rack.capacity">85%</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Files:</span>
+                                    <span class="font-medium" data-bind="rack.fileCount">127</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 85%" data-bind="rack.utilizationBar"></div>
+                            </div>
+                            
+                            <div class="mt-4 flex items-center justify-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-qrcode text-2xl text-gray-600 mr-3"></i>
+                                <span class="font-mono text-sm font-medium" data-bind="rack.barcode">R001</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-surface rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer" data-event="click:selectRack" data-mock="true">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-gray-900">RACK-002</h3>
+                                <div class="bg-success text-white px-2 py-1 rounded-full text-xs font-medium">
+                                    Active
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Shelves:</span>
+                                    <span class="font-medium">5</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Capacity:</span>
+                                    <span class="font-medium">62%</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Files:</span>
+                                    <span class="font-medium">93</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 62%"></div>
+                            </div>
+                            
+                            <div class="mt-4 flex items-center justify-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-qrcode text-2xl text-gray-600 mr-3"></i>
+                                <span class="font-mono text-sm font-medium">R002</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-surface rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer" data-event="click:selectRack" data-mock="true">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-gray-900">RACK-003</h3>
+                                <div class="bg-warning text-white px-2 py-1 rounded-full text-xs font-medium">
+                                    Full
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Shelves:</span>
+                                    <span class="font-medium">5</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Capacity:</span>
+                                    <span class="font-medium">100%</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Files:</span>
+                                    <span class="font-medium">150</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 bg-gray-200 rounded-full h-2">
+                                <div class="bg-warning h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                            
+                            <div class="mt-4 flex items-center justify-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-qrcode text-2xl text-gray-600 mr-3"></i>
+                                <span class="font-mono text-sm font-medium">R003</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-surface rounded-xl shadow-sm border-2 border-dashed border-gray-300 hover:border-primary transition-colors cursor-pointer" data-event="click:addRack">
+                        <div class="p-6 flex flex-col items-center justify-center h-full min-h-[200px]">
+                            <i class="fas fa-plus text-4xl text-gray-400 mb-4"></i>
+                            <span class="text-gray-600 font-medium">Add New Rack</span>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+
+                <!-- Rack Detail View (when rack is selected) -->
+                <div id="rackDetailView" class="hidden">
+                    <div class="bg-surface rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <button class="text-gray-500 hover:text-gray-700" data-event="click:backToRacks">
+                                    <i class="fas fa-arrow-left text-xl"></i>
+                                </button>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900" data-bind="selectedRack.id" data-mock="true">RACK-001</h3>
+                                    <p class="text-secondary">5 Shelves • 127 Files</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button class="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition-colors">
+                                    <i class="fas fa-plus mr-2"></i>
+                                    Add File
+                                </button>
+                                <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                                    <i class="fas fa-qrcode mr-2"></i>
+                                    Print Labels
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Shelves Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <!-- @MAP: selectedRack.shelves.map(shelf => ( -->
+                            <div class="bg-gray-50 rounded-lg p-4 cursor-pointer hover:bg-gray-100 transition-colors" data-event="click:selectShelf" data-mock="true">
+                                <div class="text-center">
+                                    <div class="bg-surface rounded-lg p-4 mb-3 shadow-sm">
+                                        <i class="fas fa-list text-2xl text-gray-600 mb-2"></i>
+                                        <h4 class="font-semibold text-gray-900" data-bind="shelf.id">SHELF-1</h4>
+                                    </div>
+                                    <p class="text-sm text-secondary mb-2" data-bind="shelf.boxCount">6 Boxes</p>
+                                    <div class="bg-gray-200 rounded-full h-2">
+                                        <div class="bg-success h-2 rounded-full" style="width: 75%" data-bind="shelf.utilization"></div>
+                                    </div>
+                                    <p class="text-xs text-secondary mt-1">75% Full</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-lg p-4 cursor-pointer hover:bg-gray-100 transition-colors" data-mock="true">
+                                <div class="text-center">
+                                    <div class="bg-surface rounded-lg p-4 mb-3 shadow-sm">
+                                        <i class="fas fa-list text-2xl text-gray-600 mb-2"></i>
+                                        <h4 class="font-semibold text-gray-900">SHELF-2</h4>
+                                    </div>
+                                    <p class="text-sm text-secondary mb-2">6 Boxes</p>
+                                    <div class="bg-gray-200 rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                    <p class="text-xs text-secondary mt-1">90% Full</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-lg p-4 cursor-pointer hover:bg-gray-100 transition-colors" data-mock="true">
+                                <div class="text-center">
+                                    <div class="bg-surface rounded-lg p-4 mb-3 shadow-sm">
+                                        <i class="fas fa-list text-2xl text-gray-600 mb-2"></i>
+                                        <h4 class="font-semibold text-gray-900">SHELF-3</h4>
+                                    </div>
+                                    <p class="text-sm text-secondary mb-2">6 Boxes</p>
+                                    <div class="bg-gray-200 rounded-full h-2">
+                                        <div class="bg-warning h-2 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                    <p class="text-xs text-secondary mt-1">100% Full</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-lg p-4 cursor-pointer hover:bg-gray-100 transition-colors" data-mock="true">
+                                <div class="text-center">
+                                    <div class="bg-surface rounded-lg p-4 mb-3 shadow-sm">
+                                        <i class="fas fa-list text-2xl text-gray-600 mb-2"></i>
+                                        <h4 class="font-semibold text-gray-900">SHELF-4</h4>
+                                    </div>
+                                    <p class="text-sm text-secondary mb-2">6 Boxes</p>
+                                    <div class="bg-gray-200 rounded-full h-2">
+                                        <div class="bg-success h-2 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                    <p class="text-xs text-secondary mt-1">45% Full</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-lg p-4 cursor-pointer hover:bg-gray-100 transition-colors" data-mock="true">
+                                <div class="text-center">
+                                    <div class="bg-surface rounded-lg p-4 mb-3 shadow-sm">
+                                        <i class="fas fa-list text-2xl text-gray-600 mb-2"></i>
+                                        <h4 class="font-semibold text-gray-900">SHELF-5</h4>
+                                    </div>
+                                    <p class="text-sm text-secondary mb-2">6 Boxes</p>
+                                    <div class="bg-gray-200 rounded-full h-2">
+                                        <div class="bg-success h-2 rounded-full" style="width: 30%"></div>
+                                    </div>
+                                    <p class="text-xs text-secondary mt-1">30% Full</p>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+            </div>
+            <!-- @END_COMPONENT: RacksContent -->
+
+            <!-- @COMPONENT: FilesContent -->
+            <div id="filesContent" class="content-panel hidden p-6">
+                <div class="mb-6 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">File Management</h2>
+                        <p class="text-secondary mt-1">Track and manage all stored files</p>
+                    </div>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition-colors" data-event="click:registerNewFile">
+                        <i class="fas fa-plus mr-2"></i>
+                        Register File
+                    </button>
+                </div>
+
+                <!-- Filters and Search -->
+                <div class="bg-surface rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Location Filter</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-bind="filters.location">
+                                <option data-mock="true">All Locations</option>
+                                <option data-mock="true">RACK-001</option>
+                                <option data-mock="true">RACK-002</option>
+                                <option data-mock="true">RACK-003</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Status Filter</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-bind="filters.status">
+                                <option data-mock="true">All Status</option>
+                                <option data-mock="true">Checked In</option>
+                                <option data-mock="true">Checked Out</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date Range</label>
+                            <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-bind="filters.dateFrom" data-mock="true">
+                        </div>
+                        <div class="flex items-end">
+                            <button class="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition-colors" data-event="click:clearFilters">
+                                <i class="fas fa-filter mr-2"></i>
+                                Clear Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Files Table -->
+                <div class="bg-surface rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 border-b border-gray-200">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">File Name</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Barcode</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Modified</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-surface divide-y divide-gray-200">
+                                <!-- @MAP: files.map(file => ( -->
+                                <tr class="hover:bg-gray-50 transition-colors" data-mock="true">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                            <span class="text-sm font-medium text-gray-900" data-bind="file.name">Invoice_2024_001.pdf</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="font-mono text-sm bg-gray-100 px-2 py-1 rounded" data-bind="file.barcode">R2S3B1</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary" data-bind="file.location">
+                                        RACK-002 → SHELF-3 → BOX-1
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800" data-bind="file.status">
+                                            Checked In
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary" data-bind="file.lastModified">
+                                        2024-01-15 14:30
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex space-x-2">
+                                            <button class="text-primary hover:text-blue-600" data-event="click:checkoutFile">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                            <button class="text-gray-500 hover:text-gray-700" data-event="click:viewFile">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-error hover:text-red-600" data-event="click:deleteFile">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="hover:bg-gray-50 transition-colors" data-mock="true">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-file-word text-blue-500 mr-3"></i>
+                                            <span class="text-sm font-medium text-gray-900">Contract_ABC_Corp.pdf</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="font-mono text-sm bg-gray-100 px-2 py-1 rounded">R1S2B4</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary">
+                                        RACK-001 → SHELF-2 → BOX-4
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                                            Checked Out
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary">
+                                        2024-01-15 09:15
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex space-x-2">
+                                            <button class="text-success hover:text-green-600">
+                                                <i class="fas fa-upload"></i>
+                                            </button>
+                                            <button class="text-gray-500 hover:text-gray-700">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-error hover:text-red-600">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: FilesContent -->
+
+            <!-- @COMPONENT: ScannerContent -->
+            <div id="scannerContent" class="content-panel hidden p-6">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">Barcode Scanner</h2>
+                        <p class="text-secondary">Scan or enter barcode to locate files</p>
+                    </div>
+
+                    <!-- Scanner Interface -->
+                    <div class="bg-surface rounded-xl shadow-sm border border-gray-100 p-8 mb-6">
+                        <!-- @FUNCTIONALITY: This scanner should implement camera-based barcode scanning -->
+                        <div class="text-center mb-6">
+                            <div class="inline-flex items-center justify-center w-32 h-32 bg-gray-100 rounded-full mb-4">
+                                <i class="fas fa-qrcode text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Ready to Scan</h3>
+                            <p class="text-secondary">Point camera at barcode or enter manually below</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Enter Barcode Manually</label>
+                                <div class="flex space-x-2">
+                                    <input 
+                                        type="text" 
+                                        placeholder="R1S2B3" 
+                                        data-bind="scanner.inputBarcode"
+                                        class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent font-mono"
+                                        data-mock="true"
+                                    >
+                                    <button class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors" data-event="click:searchBarcode">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button class="bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors" data-event="click:startCameraScanner">
+                                    <i class="fas fa-camera mr-2"></i>
+                                    Start Camera Scanner
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scan Results -->
+                    <div id="scanResults" class="bg-surface rounded-xl shadow-sm border border-gray-100 p-6" data-mock="true">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Scan Result</h3>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4 mb-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-file-pdf text-red-500 text-xl"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900" data-bind="scanResult.fileName">Invoice_2024_001.pdf</h4>
+                                        <p class="text-sm text-secondary" data-bind="scanResult.barcode">Barcode: R2S3B1</p>
+                                    </div>
+                                </div>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800" data-bind="scanResult.status">
+                                    Available
+                                </span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4 text-sm">
+                                <div>
+                                    <span class="text-secondary">Rack:</span>
+                                    <p class="font-medium" data-bind="scanResult.rack">RACK-002</p>
+                                </div>
+                                <div>
+                                    <span class="text-secondary">Shelf:</span>
+                                    <p class="font-medium" data-bind="scanResult.shelf">SHELF-3</p>
+                                </div>
+                                <div>
+                                    <span class="text-secondary">Box:</span>
+                                    <p class="font-medium" data-bind="scanResult.box">BOX-1</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="flex-1 bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition-colors" data-event="click:checkoutFile">
+                                <i class="fas fa-download mr-2"></i>
+                                Check Out File
+                            </button>
+                            <button class="flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition-colors" data-event="click:viewLocation">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                View Location
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ScannerContent -->
+
+            <!-- @COMPONENT: ReportsContent -->
+            <div id="reportsContent" class="content-panel hidden p-6">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Storage Reports</h2>
+                    <p class="text-secondary">Analytics and insights for your warehouse</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Storage Utilization Chart -->
+                    <div class="bg-surface rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Storage Utilization by Rack</h3>
+                        <!-- @FUNCTIONALITY: Replace with actual chart implementation -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <span class="text-sm font-medium text-gray-700">RACK-001</span>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900 w-10">85%</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <span class="text-sm font-medium text-gray-700">RACK-002</span>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-success h-2 rounded-full" style="width: 62%"></div>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900 w-10">62%</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <span class="text-sm font-medium text-gray-700">RACK-003</span>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-warning h-2 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900 w-10">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Activity -->
+                    <div class="bg-surface rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">File Activity (Last 7 Days)</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <span class="text-sm text-secondary">Files Registered</span>
+                                <span class="text-2xl font-bold text-success" data-bind="activity.registered">23</span>
+                            </div>
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <span class="text-sm text-secondary">Files Checked Out</span>
+                                <span class="text-2xl font-bold text-warning" data-bind="activity.checkedOut">18</span>
+                            </div>
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <span class="text-sm text-secondary">Files Returned</span>
+                                <span class="text-2xl font-bold text-primary" data-bind="activity.returned">15</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ReportsContent -->
+        </div>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: MainDashboard -->
+
+    <!-- @COMPONENT: FileRegistrationModal -->
+    <div id="fileRegistrationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-surface rounded-xl shadow-xl max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">Register New File</h3>
+                <button class="text-gray-500 hover:text-gray-700" data-event="click:closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form class="space-y-4" data-event="submit:registerFile">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">File Name</label>
+                    <input 
+                        type="text" 
+                        placeholder="Enter file name"
+                        data-bind="newFile.name"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                        data-mock="true"
+                    >
+                </div>
+                
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Rack</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-bind="newFile.rack">
+                            <option data-mock="true">R001</option>
+                            <option data-mock="true">R002</option>
+                            <option data-mock="true">R003</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Shelf</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-bind="newFile.shelf">
+                            <option data-mock="true">S01</option>
+                            <option data-mock="true">S02</option>
+                            <option data-mock="true">S03</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Box</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-bind="newFile.box">
+                            <option data-mock="true">B01</option>
+                            <option data-mock="true">B02</option>
+                            <option data-mock="true">B03</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <p class="text-sm text-secondary mb-2">Generated Barcode:</p>
+                    <div class="flex items-center justify-center p-4 bg-surface rounded border-2 border-dashed border-gray-300">
+                        <i class="fas fa-qrcode text-3xl text-gray-600 mr-3"></i>
+                        <span class="font-mono text-xl font-bold text-gray-900" data-bind="newFile.generatedBarcode" data-mock="true">R1S2B3</span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button type="button" class="flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition-colors" data-event="click:closeModal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition-colors" data-event="click:registerFile">
+                        Register File
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: FileRegistrationModal -->
+
+    <script>
+        // TODO: Implement proper authentication, state management, and API integration
+        (function() {
+            // Navigation functionality
+            const authWrapper = document.getElementById('authWrapper');
+            const mainDashboard = document.getElementById('mainDashboard');
+            const contentPanels = document.querySelectorAll('.content-panel');
+            const navItems = document.querySelectorAll('.nav-item');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('sidebar');
+
+            // Mock login functionality
+            const loginForm = authWrapper.querySelector('form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement actual authentication
+                    authWrapper.classList.add('hidden');
+                    mainDashboard.classList.remove('hidden');
+                    showContent('dashboard');
+                });
+            }
+
+            // Navigation between sections
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // Update active nav item
+                    navItems.forEach(nav => nav.classList.remove('active', 'bg-blue-50', 'text-primary'));
+                    this.classList.add('active', 'bg-blue-50', 'text-primary');
+                    
+                    showContent(tabName);
+                });
+            });
+
+            // Show specific content panel
+            function showContent(tabName) {
+                contentPanels.forEach(panel => panel.classList.add('hidden'));
+                const targetContent = document.getElementById(tabName + 'Content');
+                if (targetContent) {
+                    targetContent.classList.remove('hidden');
+                }
+                
+                // Update header title
+                const headerTitle = document.querySelector('[data-bind="currentPage.title"]');
+                if (headerTitle) {
+                    headerTitle.textContent = tabName.charAt(0).toUpperCase() + tabName.slice(1);
+                }
+            }
+
+            // Sidebar toggle for mobile
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('-translate-x-full');
+                });
+            }
+
+            // Modal functionality
+            const fileRegistrationModal = document.getElementById('fileRegistrationModal');
+            
+            // Show modal when register file button is clicked
+            document.addEventListener('click', function(e) {
+                if (e.target.getAttribute('data-event') === 'click:registerNewFile') {
+                    e.preventDefault();
+                    fileRegistrationModal.classList.remove('hidden');
+                }
+                
+                if (e.target.getAttribute('data-event') === 'click:closeModal') {
+                    e.preventDefault();
+                    fileRegistrationModal.classList.add('hidden');
+                }
+            });
+
+            // Close modal when clicking outside
+            fileRegistrationModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+
+            // Initialize with dashboard content visible
+            showContent('dashboard');
+            navItems[0].classList.add('active', 'bg-blue-50', 'text-primary');
+        })();
+    </script>
+</body>
+</html>
