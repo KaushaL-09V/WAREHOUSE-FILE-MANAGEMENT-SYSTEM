@@ -97,8 +97,8 @@ export default function Scanner() {
     if (!scannedFile) return;
     
     toast({
-      title: "Location Details",
-      description: `File is located at: ${scannedFile.fullLocation}`,
+      title: "📍 Exact Location",
+      description: `Rack: ${scannedFile.rackName} → Shelf: ${scannedFile.shelfName} → Box: ${scannedFile.boxName}`,
     });
   };
 
@@ -113,19 +113,19 @@ export default function Scanner() {
     <div className="p-6">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Barcode Scanner</h2>
-          <p className="text-secondary">Scan or enter barcode to locate files</p>
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-3">📍 File Location Finder</h2>
+          <p className="text-gray-600 text-lg">Find exact file location: which rack, which shelf, which box</p>
         </div>
 
         {/* Scanner Interface */}
-        <Card className="shadow-sm border border-gray-100 mb-6">
+        <Card className="gradient-card mb-6">
           <CardContent className="p-8">
             <div className="text-center mb-6">
-              <div className="inline-flex items-center justify-center w-32 h-32 bg-gray-100 rounded-full mb-4">
-                <QrCode className="text-4xl text-gray-400" size={64} />
+              <div className="inline-flex items-center justify-center w-32 h-32 bg-gradient-to-br from-blue-50 to-blue-100 rounded-full mb-4 shadow-inner">
+                <QrCode className="text-4xl text-blue-500" size={64} />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Ready to Scan</h3>
-              <p className="text-secondary">Point camera at barcode or enter manually below</p>
+              <h3 className="text-lg font-semibold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-2">Ready to Scan</h3>
+              <p className="text-gray-600">Point camera at barcode or enter manually below</p>
             </div>
 
             <div className="space-y-4">
@@ -143,7 +143,7 @@ export default function Scanner() {
                   <Button 
                     onClick={handleSearch}
                     disabled={isSearching}
-                    className="bg-primary text-white hover:bg-blue-600"
+                    className="modern-button text-white"
                   >
                     <Search className="h-4 w-4" />
                   </Button>
@@ -154,7 +154,7 @@ export default function Scanner() {
                 <Button 
                   variant="outline" 
                   onClick={handleStartCamera}
-                  className="bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  className="glass-button text-gray-700 hover:bg-white/50"
                 >
                   <Camera className="mr-2 h-4 w-4" />
                   Start Camera Scanner
@@ -166,34 +166,56 @@ export default function Scanner() {
 
         {/* Scan Results */}
         {scannedFile && (
-          <Card className="shadow-sm border border-gray-100">
+          <Card className="gradient-card border-2 border-blue-200/50">
             <CardContent className="p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Scan Result</h3>
+              <h3 className="text-lg font-semibold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-4">📍 File Location Found</h3>
               
-              <div className="border border-gray-200 rounded-lg p-4 mb-4">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center space-x-3">
-                    <FileText className="text-red-500 text-xl" />
+              <div className="glass-panel rounded-lg p-6 mb-6">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="p-3 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg shadow-lg">
+                      <FileText className="text-white text-xl" size={24} />
+                    </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900">{scannedFile.name}</h4>
-                      <p className="text-sm text-secondary">Barcode: {scannedFile.barcode}</p>
+                      <h4 className="text-xl font-bold text-gray-900">{scannedFile.name}</h4>
+                      <p className="text-sm text-gray-600 font-mono bg-gray-100 px-2 py-1 rounded mt-1">
+                        Barcode: {scannedFile.barcode}
+                      </p>
                     </div>
                   </div>
                   {getStatusBadge(scannedFile.status)}
                 </div>
                 
-                <div className="grid grid-cols-3 gap-4 text-sm mb-4">
-                  <div>
-                    <span className="text-secondary">Rack:</span>
-                    <p className="font-medium">{scannedFile.rackName}</p>
+                {/* Enhanced Location Display */}
+                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 mb-4 border border-blue-200">
+                  <h5 className="text-sm font-semibold text-blue-800 mb-3 flex items-center">
+                    <MapPin className="mr-2 h-4 w-4" />
+                    EXACT LOCATION
+                  </h5>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="text-center">
+                      <div className="bg-white rounded-lg p-3 shadow-sm border border-blue-100">
+                        <div className="text-2xl font-bold text-blue-600">{scannedFile.rackName}</div>
+                        <div className="text-xs text-blue-500 font-medium uppercase tracking-wide">Rack</div>
+                      </div>
+                    </div>
+                    <div className="text-center">
+                      <div className="bg-white rounded-lg p-3 shadow-sm border border-blue-100">
+                        <div className="text-2xl font-bold text-blue-600">{scannedFile.shelfName}</div>
+                        <div className="text-xs text-blue-500 font-medium uppercase tracking-wide">Shelf</div>
+                      </div>
+                    </div>
+                    <div className="text-center">
+                      <div className="bg-white rounded-lg p-3 shadow-sm border border-blue-100">
+                        <div className="text-2xl font-bold text-blue-600">{scannedFile.boxName}</div>
+                        <div className="text-xs text-blue-500 font-medium uppercase tracking-wide">Box</div>
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-secondary">Shelf:</span>
-                    <p className="font-medium">{scannedFile.shelfName}</p>
-                  </div>
-                  <div>
-                    <span className="text-secondary">Box:</span>
-                    <p className="font-medium">{scannedFile.boxName}</p>
+                  <div className="mt-3 text-center">
+                    <p className="text-sm font-medium text-blue-700">
+                      Full Path: <span className="font-mono bg-white px-2 py-1 rounded border">{scannedFile.rackName} → {scannedFile.shelfName} → {scannedFile.boxName}</span>
+                    </p>
                   </div>
                 </div>
 
@@ -215,7 +237,7 @@ export default function Scanner() {
                 {scannedFile.status === "checked_in" ? (
                   <Button 
                     onClick={handleCheckoutFile}
-                    className="flex-1 bg-primary text-white hover:bg-blue-600"
+                    className="flex-1 modern-button text-white"
                   >
                     <Download className="mr-2 h-4 w-4" />
                     Check Out File
@@ -223,7 +245,7 @@ export default function Scanner() {
                 ) : (
                   <Button 
                     disabled
-                    className="flex-1 bg-gray-300 text-gray-500 cursor-not-allowed"
+                    className="flex-1 bg-gray-300 text-gray-500 cursor-not-allowed rounded-lg"
                   >
                     <Download className="mr-2 h-4 w-4" />
                     Already Checked Out
@@ -232,10 +254,10 @@ export default function Scanner() {
                 <Button 
                   variant="outline" 
                   onClick={handleViewLocation}
-                  className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  className="flex-1 glass-button text-gray-700 hover:bg-white/50"
                 >
                   <MapPin className="mr-2 h-4 w-4" />
-                  View Location
+                  Show Details
                 </Button>
               </div>
             </CardContent>
@@ -244,14 +266,26 @@ export default function Scanner() {
 
         {/* Help Text */}
         {!scannedFile && (
-          <Card className="shadow-sm border border-gray-100 mt-6">
+          <Card className="gradient-card mt-6">
             <CardContent className="p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">How to Use</h3>
-              <div className="space-y-2 text-sm text-secondary">
-                <p>• Enter a barcode manually in the format: R1S2B3 (Rack-Shelf-Box)</p>
-                <p>• Use the camera scanner to scan physical barcodes (when available)</p>
-                <p>• Search results will show file location and checkout status</p>
-                <p>• You can check out available files directly from the scanner</p>
+              <h3 className="text-lg font-semibold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-3">📋 How to Use Barcode Search</h3>
+              <div className="space-y-3 text-sm text-gray-700">
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs font-bold">1</div>
+                  <p>Enter a file barcode manually (example: R1S2B3)</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs font-bold">2</div>
+                  <p>Use camera scanner to scan physical barcodes on files</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs font-bold">3</div>
+                  <p>View exact location: which rack, which shelf, which box</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs font-bold">4</div>
+                  <p>Check out files directly from the search results</p>
+                </div>
               </div>
             </CardContent>
           </Card>
