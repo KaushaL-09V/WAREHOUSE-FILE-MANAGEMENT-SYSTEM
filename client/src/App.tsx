@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
+import Hospital from "@/pages/hospital";
 import Racks from "@/pages/racks";
 import Files from "@/pages/files";
 import Scanner from "@/pages/scanner";
@@ -23,6 +24,7 @@ function Router() {
       ) : (
         <Layout>
           <Route path="/" component={Home} />
+          <Route path="/hospital" component={Hospital} />
           <Route path="/racks" component={Racks} />
           <Route path="/files" component={Files} />
           <Route path="/scanner" component={Scanner} />

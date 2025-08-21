@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { BarChart3, Files, Layers, QrCode, Menu, X } from "lucide-react";
+import { BarChart3, Files, Layers, QrCode, Menu, X, Building2 } from "lucide-react";
 import { Button } from "./ui/button";
 import Logo from "./logo";
 
@@ -10,6 +10,11 @@ const navigationItems = [
     name: "Dashboard",
     href: "/",
     icon: BarChart3,
+  },
+  {
+    name: "Hospital",
+    href: "/hospital",
+    icon: Building2,
   },
   {
     name: "Racks",
