@@ -297,6 +297,10 @@ export class DatabaseStorage implements IStorage {
         name: files.name,
         barcode: files.barcode,
         boxId: files.boxId,
+        patientName: files.patientName,
+        patientAge: files.patientAge,
+        hospitalName: files.hospitalName,
+        patientAddress: files.patientAddress,
         status: files.status,
         checkedOutBy: files.checkedOutBy,
         checkedOutAt: files.checkedOutAt,
@@ -305,6 +309,9 @@ export class DatabaseStorage implements IStorage {
         rackName: racks.name,
         shelfName: shelves.name,
         boxName: boxes.name,
+        rackBarcode: racks.barcode,
+        shelfPosition: shelves.position,
+        boxPosition: boxes.position,
       })
       .from(files)
       .innerJoin(boxes, eq(files.boxId, boxes.id))
@@ -315,6 +322,7 @@ export class DatabaseStorage implements IStorage {
     return result.map(f => ({
       ...f,
       fullLocation: `${f.rackName} → ${f.shelfName} → ${f.boxName}`,
+      locationCode: `${f.rackBarcode}S${f.shelfPosition}B${f.boxPosition}`,
     }));
   }
 
@@ -334,6 +342,10 @@ export class DatabaseStorage implements IStorage {
         name: files.name,
         barcode: files.barcode,
         boxId: files.boxId,
+        patientName: files.patientName,
+        patientAge: files.patientAge,
+        hospitalName: files.hospitalName,
+        patientAddress: files.patientAddress,
         status: files.status,
         checkedOutBy: files.checkedOutBy,
         checkedOutAt: files.checkedOutAt,
@@ -342,6 +354,9 @@ export class DatabaseStorage implements IStorage {
         rackName: racks.name,
         shelfName: shelves.name,
         boxName: boxes.name,
+        rackBarcode: racks.barcode,
+        shelfPosition: shelves.position,
+        boxPosition: boxes.position,
       })
       .from(files)
       .innerJoin(boxes, eq(files.boxId, boxes.id))
@@ -356,6 +371,7 @@ export class DatabaseStorage implements IStorage {
     return {
       ...f,
       fullLocation: `${f.rackName} → ${f.shelfName} → ${f.boxName}`,
+      locationCode: `${f.rackBarcode}S${f.shelfPosition}B${f.boxPosition}`,
     };
   }
 

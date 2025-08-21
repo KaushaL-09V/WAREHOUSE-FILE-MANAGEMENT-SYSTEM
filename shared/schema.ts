@@ -75,6 +75,13 @@ export const files = pgTable("files", {
   name: varchar("name").notNull(),
   barcode: varchar("barcode").notNull().unique(),
   boxId: varchar("box_id").notNull().references(() => boxes.id),
+  
+  // Patient details
+  patientName: varchar("patient_name").notNull(),
+  patientAge: integer("patient_age").notNull(),
+  hospitalName: varchar("hospital_name").notNull(),
+  patientAddress: text("patient_address").notNull(),
+  
   status: varchar("status").notNull().default("checked_in"), // "checked_in", "checked_out"
   checkedOutBy: varchar("checked_out_by"),
   checkedOutAt: timestamp("checked_out_at"),
@@ -200,4 +207,5 @@ export type FileWithLocation = File & {
   shelfName: string;
   boxName: string;
   fullLocation: string;
+  locationCode: string; // e.g., "RACK1SHELF2BOX5"
 };

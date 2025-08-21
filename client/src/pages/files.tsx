@@ -116,9 +116,19 @@ export default function Files() {
   };
 
   const filteredFiles = files?.filter((file: FileWithLocation) => {
-    if (filters.search && !file.name.toLowerCase().includes(filters.search.toLowerCase()) && 
-        !file.barcode.toLowerCase().includes(filters.search.toLowerCase())) {
-      return false;
+    if (filters.search) {
+      const searchTerm = filters.search.toLowerCase();
+      const searchableFields = [
+        file.name.toLowerCase(),
+        file.barcode.toLowerCase(),
+        file.patientName?.toLowerCase() || "",
+        file.hospitalName?.toLowerCase() || "",
+        file.locationCode?.toLowerCase() || "",
+        file.fullLocation.toLowerCase()
+      ];
+      if (!searchableFields.some(field => field.includes(searchTerm))) {
+        return false;
+      }
     }
     if (filters.status !== "all" && file.status !== filters.status) {
       return false;
@@ -165,7 +175,7 @@ export default function Files() {
               <div className="relative">
                 <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                 <Input
-                  placeholder="Search files or barcodes..."
+                  placeholder="Search files, patients, hospital, or location..."
                   value={filters.search}
                   onChange={(e) => setFilters(prev => ({ ...prev, search: e.target.value }))}
                   className="pl-10"
@@ -229,10 +239,10 @@ export default function Files() {
               <TableHeader>
                 <TableRow className="bg-gray-50">
                   <TableHead className="px-6 py-4">File Name</TableHead>
-                  <TableHead className="px-6 py-4">Barcode</TableHead>
-                  <TableHead className="px-6 py-4">Location</TableHead>
+                  <TableHead className="px-6 py-4">Patient Info</TableHead>
+                  <TableHead className="px-6 py-4">Location Code</TableHead>
+                  <TableHead className="px-6 py-4">Full Location</TableHead>
                   <TableHead className="px-6 py-4">Status</TableHead>
-                  <TableHead className="px-6 py-4">Last Modified</TableHead>
                   <TableHead className="px-6 py-4">Actions</TableHead>
                 </TableRow>
               </TableHeader>
@@ -243,20 +253,28 @@ export default function Files() {
                       <TableCell className="px-6 py-4">
                         <div className="flex items-center">
                           <FileText className="text-red-500 mr-3 h-4 w-4" />
-                          <span className="text-sm font-medium text-gray-900">{file.name}</span>
+                          <div>
+                            <span className="text-sm font-medium text-gray-900">{file.name}</span>
+                            <div className="text-xs text-gray-500 font-mono">{file.barcode}</div>
+                          </div>
                         </div>
                       </TableCell>
                       <TableCell className="px-6 py-4">
-                        <span className="font-mono text-sm bg-gray-100 px-2 py-1 rounded">{file.barcode}</span>
+                        <div className="text-sm">
+                          <div className="font-medium text-gray-900">{file.patientName}</div>
+                          <div className="text-gray-500">Age: {file.patientAge} • {file.hospitalName}</div>
+                        </div>
+                      </TableCell>
+                      <TableCell className="px-6 py-4">
+                        <span className="font-mono text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded font-bold">
+                          {file.locationCode}
+                        </span>
                       </TableCell>
                       <TableCell className="px-6 py-4 text-sm text-secondary">
                         {file.fullLocation}
                       </TableCell>
                       <TableCell className="px-6 py-4">
                         {getStatusBadge(file.status)}
-                      </TableCell>
-                      <TableCell className="px-6 py-4 text-sm text-secondary">
-                        {formatDate(file.updatedAt)}
                       </TableCell>
                       <TableCell className="px-6 py-4">
                         <div className="flex space-x-2">
